@@ -16,7 +16,7 @@ local HOST = "127.0.0.1"
 local PORT = 5000
 local SEND_EVERY_N_FRAMES = 2   -- minimum frames between two state messages
 local WAIT_FOR_REPLY = true      -- don't send a new state until the server answered the previous one
-local SYNC = true                -- halt emulation until the server answered (implies WAIT_FOR_REPLY)
+local SYNC = false               -- halt emulation until the server answered (implies WAIT_FOR_REPLY)
 local REPLY_TIMEOUT_SECONDS = 5  -- in SYNC mode, disconnect if a reply takes longer than this
 local RECONNECT_EVERY_N_FRAMES = 60
 

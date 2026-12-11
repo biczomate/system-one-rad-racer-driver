@@ -69,7 +69,7 @@ Set these in the `Config` section at the top of `bridge.lua`:
 | `PORT`                     | `5000`        | Server port                                                                                                                           |
 | `SEND_EVERY_N_FRAMES`      | `2`           | Minimum number of frames between two state messages                                                                                   |
 | `WAIT_FOR_REPLY`           | `true`        | Don't send a new state until the server has answered the previous one                                                                 |
-| `SYNC`                     | `true`        | Stop emulation after each state until its reply arrives, so the buttons always apply to the next frame. This implies `WAIT_FOR_REPLY` |
+| `SYNC`                     | `false`       | Stop emulation after each state until its reply arrives, so the buttons always apply to the next frame. This implies `WAIT_FOR_REPLY` |
 | `REPLY_TIMEOUT_SECONDS`    | `5`           | In `SYNC` mode, disconnect if a reply takes longer than this                                                                          |
 | `RECONNECT_EVERY_N_FRAMES` | `60`          | Number of frames between reconnect attempts                                                                                           |
 
