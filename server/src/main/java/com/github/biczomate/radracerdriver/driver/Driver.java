@@ -20,16 +20,25 @@ import java.io.IOException;
 public class Driver {
     private final SystemOneClient systemOneClient;
     private final String model;
+    private final DriftTracker driftTracker = new DriftTracker();
 
     public BridgeResponse drive(GameState gameState) throws IOException {
-        SystemOneRequest systemOneRequest = buildRequest(model, gameState);
+        SystemOneRequest systemOneRequest = buildRequest(model, gameState, driftTracker.describe(gameState));
         log.info("Request: {}", systemOneRequest);
         SystemOneResponse systemOneResponse = systemOneClient.ask(systemOneRequest);
         log.info("AI response: {}", systemOneResponse);
+        driftTracker.remember(gameState, systemOneResponse.choiceAnswer("steer").choice());
         return toBridgeResponse(systemOneResponse);
     }
 
-    static SystemOneRequest buildRequest(String model, GameState gameState) {
+    /**
+     * Forgets the previous state and answer, e.g. when a new bridge connection starts.
+     */
+    public void reset() {
+        driftTracker.reset();
+    }
+
+    static SystemOneRequest buildRequest(String model, GameState gameState, String drift) {
         var view = new RoadView(gameState);
         return SystemOneRequest.builder()
                 .model(model)
@@ -40,6 +49,7 @@ public class Driver {
                 .state("roadEdge", view.roadEdgeDescription())
                 .state("yourSpeed", gameState.speed())
                 .state("yourPositionCoordinate", gameState.pos())
+                .state("drift", drift)
                 .question("steer", ChoiceQuestion.builder()
                         .instructions("Choose which way to steer. When a car is ahead of you in the middle lane and both side lanes are empty, "
                                 + "always pick left, wherever you are in the lane, and keep going left until you are in the left lane. "
@@ -64,9 +74,9 @@ public class Driver {
                         .build())
                 .question("gas", ChoiceQuestion.builder()
                         .instructions("Choose a pedal. Drive as fast as possible on the road. Off the road, keep yourSpeed around 150.")
-                        .criterion("gas", "yourLane is on the road, or yourSpeed is below 150")
-                        .criterion("coast", "yourLane is off the road and yourSpeed is a little above 150; or yourPositionCoordinate is close 110 or -110 so you are close to the edge of the road")
-                        .criterion("brake", "yourLane is off the road and yourSpeed is well above 150; ")
+                        .criterion("gas", "drift is none, and yourLane is on the road or yourSpeed is below 150")
+                        .criterion("coast", "yourLane is off the road and yourSpeed is a little above 150; or yourPositionCoordinate is close 110 or -110 so you are close to the edge of the road; or drift is not none and yourSpeed is 180 or below")
+                        .criterion("brake", "yourLane is off the road and yourSpeed is well above 150; or drift is not none and yourSpeed is above 180; ")
                         //+ "or aheadOfYou is a car really close ahead and neither side lane is empty")
                         .build())
                 .build();

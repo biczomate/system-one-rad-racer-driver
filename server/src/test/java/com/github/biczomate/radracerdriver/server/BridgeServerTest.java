@@ -101,6 +101,33 @@ class BridgeServerTest {
         assertEquals(1, requests.size());
     }
 
+    @Test
+    void driftCarriesAcrossLinesOfOneConnection() throws IOException {
+        try (var conn = new Connection(port)) {
+            assertNotNull(conn.send(stateLine(1, 0)));
+            assertNotNull(conn.send(stateLine(2, 0)));
+            assertNotNull(conn.send(stateLine(3, 10)));
+        }
+        assertEquals("sliding right while you steer left", requests.getLast().state().get("drift"));
+    }
+
+    @Test
+    void driftIsForgottenOnNewConnection() throws IOException {
+        try (var conn = new Connection(port)) {
+            assertNotNull(conn.send(stateLine(1, 0)));
+            assertNotNull(conn.send(stateLine(2, 0)));
+        }
+        try (var conn = new Connection(port)) {
+            assertNotNull(conn.send(stateLine(3, 10)));
+        }
+        assertEquals("none", requests.getLast().state().get("drift"));
+    }
+
+    private static String stateLine(long frame, int pos) {
+        return "{\"frame\":" + frame + ",\"pos\":" + pos + ",\"speed\":100,\"score\":5,"
+                + "\"lanes\":[{\"dist\":0},{\"dist\":0},{\"dist\":0}]}";
+    }
+
     private void awaitListening() throws InterruptedException {
         for (int i = 0; i < 100; i++) {
             try (var ignored = new Socket("127.0.0.1", port)) {

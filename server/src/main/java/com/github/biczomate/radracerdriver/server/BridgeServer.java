@@ -35,6 +35,7 @@ public class BridgeServer {
                      var in = new BufferedReader(new InputStreamReader(client.getInputStream()));
                      var out = new PrintWriter(client.getOutputStream(), true)) {
                     client.setSoTimeout(READ_TIMEOUT_MILLIS);
+                    driver.reset();
                     String input;
                     while ((input = in.readLine()) != null) {
                         log.info("Received: {}", input);
