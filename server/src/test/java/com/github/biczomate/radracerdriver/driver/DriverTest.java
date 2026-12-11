@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class DriverTest {
 
-    private static final GameState STATE = new GameState(10, -60, 170, 294,
+    private static final GameState STATE = new GameState(10, -70, 170, 294,
             List.of(new Lane(50), new Lane(0), new Lane(115)));
 
     @Test
@@ -38,7 +38,7 @@ class DriverTest {
                 "laneToYourRight", "empty",
                 "roadEdge", "far",
                 "yourSpeed", 170,
-                "yourPositionCoordinate", -60
+                "yourPositionCoordinate", -70
         ), request.state());
     }
 

@@ -13,11 +13,13 @@ class RoadViewTest {
     @CsvSource({
             "-139, off the road on the left side",
             "-138, left lane",
-            "-46, left lane",
-            "-45, middle lane",
+            "-61, left lane",
+            "-60, middle lane",
+            "-46, middle lane",
             "0, middle lane",
-            "45, middle lane",
-            "46, right lane",
+            "46, middle lane",
+            "60, middle lane",
+            "61, right lane",
             "138, right lane",
             "139, off the road on the right side",
     })
@@ -76,10 +78,12 @@ class RoadViewTest {
     @ParameterizedTest
     @CsvSource({
             "-200, 0",
-            "-46, 0",
-            "-45, 1",
-            "45, 1",
-            "46, 2",
+            "-61, 0",
+            "-60, 1",
+            "-46, 1",
+            "46, 1",
+            "60, 1",
+            "61, 2",
             "200, 2",
     })
     void picksNearestLane(int pos, int expected) {

@@ -7,7 +7,7 @@ package com.github.biczomate.radracerdriver.bridge;
  */
 public record RoadView(GameState state) {
     private static final int ROAD_EDGE = 138;
-    private static final int MIDDLE_LANE_EDGE = 45;
+    private static final int MIDDLE_LANE_EDGE = 60;
     private static final int SAFE_POSITION_LIMIT = 100;
 
     private static final int FAR_MAX_DIST = 90;
